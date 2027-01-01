@@ -1,0 +1,44 @@
+package dsa;
+
+import java.util.Arrays;
+
+public class radixSort {
+    public static void radix(int [] arr){
+        int max= Arrays.stream(arr).max().getAsInt();
+        for(int e=1;(max/e)>0;e*=10){
+            countSort(arr,e);
+        }
+    }
+    private static void countSort(int []arr,int exp){
+        int n= arr.length;
+        int output[]=new int[n];
+        int count[]=new int[10];
+        for(int i=0; i<n; i++) {
+            count[(arr[i] / exp) % 10]++;
+        }
+
+        System.out.println("\nCount array for " + exp + " : " + Arrays.toString(count));
+
+        for(int i=1; i<10; i++) {
+            count[i] = count[i] + count[i-1];
+        }
+
+        System.out.println("Updated count array " + Arrays.toString(count));
+
+        for(int i=n-1; i>=0; i--) {
+            output[count[(arr[i] / exp) % 10] - 1] = arr[i];
+            count[(arr[i] / exp) % 10]--;
+        }
+
+        System.out.println("Output array " + Arrays.toString(output));
+
+        System.arraycopy(output, 0, arr, 0, n);
+    }
+    public static void main(String[] args) {
+        int[] arr = {29, 83, 471, 36, 91, 8};
+
+        System.out.println("Origin array: " + Arrays.toString(arr));
+        radix(arr);
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+    }
+}
